@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Member Account — Lucky Seven Gym</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #09090b; color: #f4f4f5; font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid #27272a; padding: 20px 0; position: sticky; top: 0; background: #09090b; z-index: 10; }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .logo { font-size: 24px; font-weight: 900; letter-spacing: 1px; text-decoration: none; color: #f4f4f5; }
+    .gold { color: #f59e0b; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+    nav a { color: #a1a1aa; text-decoration: none; font-size: 14px; font-weight: 600; }
+    nav a:hover, nav a.active-link { color: #f59e0b; }
+    .hero { padding: 72px 0; }
+    .tag { color: #f59e0b; font-size: 12px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+    h1 { font-size: 52px; font-weight: 900; text-transform: uppercase; line-height: 1.05; margin-bottom: 16px; }
+    section { border-top: 1px solid #27272a; padding: 56px 0; }
+    section.alt { background: #121215; }
+    h2 { font-size: 32px; font-weight: 900; text-transform: uppercase; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+    .card { background: #18181b; border: 1px solid #27272a; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .class-row { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid #27272a; flex-wrap: wrap; gap: 12px; }
+    .muted { color: #a1a1aa; font-size: 14px; }
+    .price { font-size: 40px; font-weight: 900; color: #f59e0b; }
+    label { display: block; font-size: 13px; color: #a1a1aa; margin-bottom: 6px; margin-top: 12px; }
+    input, select { width: 100%; padding: 10px; background: #27272a; border: 1px solid #3f3f46; border-radius: 4px; color: #fff; font-size: 14px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    button, .btn { display: inline-block; text-align: center; text-decoration: none; width: 100%; margin-top: 16px; padding: 12px 18px; background: #f59e0b; color: #000; font-weight: 800; text-transform: uppercase; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+    button:hover, .btn:hover { background: #fbbf24; }
+    button.secondary, .btn.secondary { background: #27272a; color: #fff; border: 1px solid #3f3f46; }
+    button.secondary:hover, .btn.secondary:hover { background: #3f3f46; }
+    button.sm-btn { width: auto; margin-top: 0; padding: 10px 18px; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid #27272a; }
+    th { color: #a1a1aa; }
+    .badge { padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; }
+    .active { background: #064e3b; color: #6ee7b7; }
+    .inactive { background: #7f1d1d; color: #fca5a5; }
+    #status-banner { display: none; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-weight: 600; }
+    #status-banner.error { display: block; background: #450a0a; border: 1px solid #dc2626; color: #fecaca; }
+    #status-banner.success { display: block; background: #064e3b; border: 1px solid #10b981; color: #a7f3d0; }
+    .account-pill { background: #18181b; border: 1px solid #f59e0b; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #f4f4f5; text-decoration: none; }
+    footer { border-top: 1px solid #27272a; padding: 32px 0; margin-top: 40px; color: #71717a; font-size: 13px; }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="index.html" class="logo">LUCKY<span class="gold">SEVEN</span></a>
+      <nav>
+        <a href="index.html" class="">Home</a>
+        <a href="memberships.html" class="">Memberships</a>
+        <a href="classes.html" class="">Classes</a>
+        <a href="account.html" class="active-link">Join / Account</a>
+        <a href="admin.html" class="">Staff Portal</a>
+        <a href="account.html" id="nav-user" class="account-pill" style="display: none;"></a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container hero" style="padding-bottom: 32px;">
+    <p class="tag">Member Portal</p>
+    <h1>Join or <span class="gold">Sign In</span></h1>
+    <p class="muted">Create a new member account with a membership plan, or sign in to buy or switch plans.</p>
+  </div>
+
+  <section class="alt">
+    <div class="container">
+      <div id="status-banner"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <h3 class="gold" style="margin-bottom: 6px;">New Member: Create Account</h3>
+            <p class="muted" style="margin-bottom: 12px;">Complete your profile and choose your membership plan to get started.</p>
+            <form id="member-form">
+              <div class="row-2">
+                <div><label>First Name</label><input id="m-first" placeholder="e.g. Jordan" required /></div>
+                <div><label>Last Name</label><input id="m-last" placeholder="e.g. Smith" required /></div>
+              </div>
+              <label>Email Address</label>
+              <input id="m-email" type="email" placeholder="you@example.com" required />
+              <div class="row-2">
+                <div><label>Phone Number</label><input id="m-phone" placeholder="555-0299" required /></div>
+                <div><label>Date of Birth</label><input id="m-dob" type="date" required /></div>
+              </div>
+              <label>Choose Membership Plan</label>
+              <select id="m-plan"></select>
+              <button type="submit">Create Account & Buy Membership</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3 class="gold" style="margin-bottom: 6px;">Returning Member: Sign In</h3>
+            <p class="muted" style="margin-bottom: 12px;">Sign in with your email address to view or upgrade your membership.</p>
+
+            <form id="login-form">
+              <label>Account Email</label>
+              <input id="login-email" type="email" placeholder="you@example.com" required />
+              <button type="submit" class="secondary">Sign In</button>
+            </form>
+
+            <div id="member-dashboard" style="display: none; margin-top: 24px; padding-top: 20px; border-top: 1px solid #27272a;">
+              <p style="font-size: 16px; font-weight: 700;">Signed in as <span id="dash-name" class="gold"></span></p>
+              <p class="muted" style="margin-top: 4px;">Plan: <strong id="dash-plan"></strong> • Status: <strong id="dash-status"></strong></p>
+
+              <form id="purchase-form" style="margin-top: 12px;">
+                <label>Buy or Switch Membership Plan</label>
+                <select id="buy-plan"></select>
+                <button type="submit">Complete Purchase</button>
+              </form>
+              <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <a href="classes.html" class="btn secondary" style="margin-top: 0;">Book a Class</a>
+                <button type="button" id="logout-btn" class="secondary" style="margin-top: 0;">Sign Out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">Lucky Seven Gym • Open 24/7 • Train Hard, Train Smart</div>
+  </footer>
+
+  <script>
+
+    function syncNavUser() {
+      const saved = localStorage.getItem("luckyseven_member");
+      const pill = document.getElementById("nav-user");
+      if (saved && pill) {
+        const m = JSON.parse(saved);
+        pill.style.display = "inline-block";
+        pill.innerHTML = `${m.FirstName} • <span class="gold">${m.MembershipType}</span>`;
+      }
+    }
+    syncNavUser();
+
+    let currentMember = null;
+
+    function showBanner(msg, isError) {
+      const b = document.getElementById("status-banner");
+      b.textContent = msg;
+      b.className = isError ? "error" : "success";
+    }
+
+    function setLoggedInMember(member) {
+      currentMember = member;
+      localStorage.setItem("luckyseven_member", JSON.stringify(member));
+      syncNavUser();
+      document.getElementById("member-dashboard").style.display = "block";
+      document.getElementById("dash-name").textContent = `${member.FirstName} ${member.LastName}`;
+      document.getElementById("dash-plan").textContent = `${member.MembershipType} ($${member.MonthlyFee})`;
+      document.getElementById("dash-status").textContent = member.MembershipStatus;
+    }
+
+    const saved = localStorage.getItem("luckyseven_member");
+    if (saved) {
+      setLoggedInMember(JSON.parse(saved));
+    }
+
+    fetch("/api/memberships").then(r => r.json()).then(plans => {
+      const opts = plans.map(p =>
+        `<option value="${p.MembershipID}">${p.MembershipType} — $${p.MonthlyFee} (${p.Duration} mo)</option>`
+      ).join("");
+      document.getElementById("m-plan").innerHTML = opts;
+      document.getElementById("buy-plan").innerHTML = opts;
+
+      const params = new URLSearchParams(window.location.search);
+      const preselected = params.get("plan");
+      if (preselected) {
+        document.getElementById("m-plan").value = preselected;
+        document.getElementById("buy-plan").value = preselected;
+      }
+    });
+
+    document.getElementById("member-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const res = await fetch("/api/members", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          FirstName: document.getElementById("m-first").value,
+          LastName: document.getElementById("m-last").value,
+          Email: document.getElementById("m-email").value,
+          PhoneNumber: document.getElementById("m-phone").value,
+          DateOfBirth: document.getElementById("m-dob").value,
+          MembershipID: Number(document.getElementById("m-plan").value),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) showBanner(data.error, true);
+      else {
+        setLoggedInMember(data.member);
+        showBanner(`Welcome ${data.member.FirstName}! Your account is active on the ${data.member.MembershipType} plan.`, false);
+        e.target.reset();
+      }
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ Email: document.getElementById("login-email").value }),
+      });
+      const data = await res.json();
+      if (!res.ok) showBanner(data.error, true);
+      else {
+        setLoggedInMember(data.member);
+        showBanner(`Welcome back, ${data.member.FirstName}!`, false);
+      }
+    });
+
+    document.getElementById("purchase-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentMember) return;
+      const res = await fetch("/api/purchase", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          MemberID: currentMember.MemberID,
+          MembershipID: Number(document.getElementById("buy-plan").value),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) showBanner(data.error, true);
+      else {
+        setLoggedInMember(data.member);
+        showBanner(data.message, false);
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      localStorage.removeItem("luckyseven_member");
+      currentMember = null;
+      document.getElementById("member-dashboard").style.display = "none";
+      document.getElementById("nav-user").style.display = "none";
+      showBanner("You have signed out.", false);
+    });
+  </script>
+</body>
+</html>
